@@ -6,7 +6,17 @@
 <meta name="theme-color" content="#1C1729">
 <meta name="description" content="天鎮堂 33 週年・2F 第六關　映心桃花籤">
 <title>映心桃花籤｜天鎮堂 33 週年</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="preload" href="fonts/wenkai-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/notosans-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* 12/4：字型改自己放（只收這個網頁用到的約 1800 個字），不再靠 Google Fonts 分批載入，避免缺字變黑體 */
+@font-face{font-family:"LXGW WenKai TC";src:url("fonts/wenkai-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"LXGW WenKai TC";src:url("fonts/wenkai-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans TC";src:url("fonts/notosans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans TC";src:url("fonts/notosans-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans TC";src:url("fonts/notosans-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+#cmpT,#catbar,.cmpgrp,.cmpbar{display:none!important}.wrap{padding-bottom:max(32px,env(safe-area-inset-bottom,0px))!important}
+</style>
 <style>
 /* 版面：單欄手機畫面，一座桃色光門置中；穿過光門＝抽籤，籤卡從光門後浮出 */
 :root{
@@ -189,7 +199,8 @@ h1 small{display:block;font-size:15px;font-weight:400;letter-spacing:.3em;color:
 .m4b .rw i{position:absolute;inset:0}
 @keyframes ccw{to{transform:rotate(-360deg)}}
 @media (prefers-reduced-motion:reduce){.m4b .rw img{animation:none}}
-#cmpT,#catbar,.cmpgrp,.cmpbar{display:none!important}.wrap{padding-bottom:max(32px,env(safe-area-inset-bottom,0px))!important}
+/* 12/4：對話框破格、旋轉放射線等超出畫面的部分直接裁掉，避免手機把頁面當成更寬而整頁縮小 */
+html,body{overflow-x:clip}.wrap{overflow-x:clip}
 </style>
 <style id="v16css">
 /* ===== v16 試做：印刷紙方向（漫畫＋籤詩合成一張兩色墨籤紙、漫畫出場節奏） ===== */
@@ -1280,9 +1291,11 @@ function layout4B(card,qa,qb,tries){
   const head=(img,fx,fy)=>{const r=img.getBoundingClientRect(); return [(r.left-cr.left+r.width*fx)/sx, (r.top-cr.top+r.height*fy)/sy];};
   /* 框線已畫在插畫裡，不再另畫 */
   /* 上下雙格：上格是旁人特寫，旁白框改放到下格左上的空牆 */
-  bubble(card,"a",qa,"cap",{left:-16, top:pic.offsetTop+(card.classList.contains("layC")&&window.CAP_LOW!==false?Math.round(pic.offsetHeight*.30):10), tip:null});
+  /* 破格量：最多 16px，但不超出手機螢幕（左右各留 3px） */
+  const BRK=window.SHOT?16:Math.max(0,Math.min(16,(cr.left-3)/sx, (innerWidth-cr.right-3)/sx));
+  bubble(card,"a",qa,"cap",{left:-BRK, top:pic.offsetTop+(card.classList.contains("layC")&&window.CAP_LOW!==false?Math.round(pic.offsetHeight*.30):10), tip:null});
   setTimeout(()=>bxIdle(card),0);
-  bubble(card,"b",qb,"ell",{cols:7, right:CW+16, bottom:picB+76, tip:(()=>{ const ca=card.querySelector(".cast"), g=card.querySelector(".cast .xg"); return [ca.offsetLeft+g.offsetLeft+g.offsetWidth*.5, ca.offsetTop+ca.offsetHeight*.84+24]; })(), hook:"ll", burst:true});
+  bubble(card,"b",qb,"ell",{cols:7, right:CW+BRK, bottom:picB+76, tip:(()=>{ const ca=card.querySelector(".cast"), g=card.querySelector(".cast .xg"); return [ca.offsetLeft+g.offsetLeft+g.offsetWidth*.5, ca.offsetTop+ca.offsetHeight*.84+24]; })(), hook:"ll", burst:true});
 }
 
 // v16：籤詩外框也改成手繪墨線（外粗內細雙框）
@@ -1295,7 +1308,7 @@ function frameQian(fr,tries){
   const r=(o)=>`M${o},${o} L${w-o},${o} L${w-o},${h-o} L${o},${h-o}Z`;
   inkify(g,r(1),1.3,1.8); inkify(g,r(6),0.6,0.9);
 }
-addEventListener("resize",()=>{ const f=document.querySelector('.qian .frame'); if(f) frameQian(f); });
+let lastWQ=innerWidth; addEventListener("resize",()=>{ if(innerWidth===lastWQ) return; lastWQ=innerWidth; const f=document.querySelector('.qian .frame'); if(f) frameQian(f); });
 const SEAL='<svg class="seal sealA" viewBox="0 0 50 50" aria-hidden="true"><rect x="3" y="3" width="44" height="44" rx="5" fill="#EE8A9C"/><rect x="7" y="7" width="36" height="36" rx="3" fill="none" stroke="#FFFBF4" stroke-width="1.6"/><text x="25" y="22" text-anchor="middle" font-family="LXGW WenKai TC,serif" font-size="12" font-weight="700" fill="#FFFBF4">天鎮</text><text x="25" y="37" text-anchor="middle" font-family="LXGW WenKai TC,serif" font-size="12" font-weight="700" fill="#FFFBF4">卅三</text></svg><svg class="seal sealB" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25.0" cy="13.5" r="10.5" fill="#EE8A9C"/><circle cx="35.9" cy="21.4" r="10.5" fill="#EE8A9C"/><circle cx="31.8" cy="34.3" r="10.5" fill="#EE8A9C"/><circle cx="18.2" cy="34.3" r="10.5" fill="#EE8A9C"/><circle cx="14.1" cy="21.4" r="10.5" fill="#EE8A9C"/><circle cx="25" cy="25" r="11.5" fill="#EE8A9C"/><circle cx="25" cy="25" r="10.5" fill="none" stroke="#FFFBF4" stroke-width="1.4"/><text x="25" y="29" text-anchor="middle" font-family="LXGW WenKai TC,serif" font-size="11" font-weight="700" fill="#FFFBF4">卅三</text></svg>';
 /* 插畫：場景（含手繪框）＋左下角胸像（主角＝提問者）＋小光（單獨一張，上下飄）。05 晚餐桌未完成，暫用 01 */
 const SCENES={1:{img:"img/s01.webp",hero:"f",lay:"A"},2:{img:"img/s02.webp",hero:"m",lay:"A"},3:{img:"img/s03.webp",hero:"f",lay:"B"},4:{img:"img/s04.webp",hero:"m",lay:"C"},5:{img:"img/s01.webp",hero:"f",lay:"A"}};
@@ -1378,7 +1391,8 @@ const qbmImg=x=>QB_A.includes(x.theme)?(x.no%2?"img/qa1.webp":"img/qa2.webp"):"i
 const sceneOf=x=>SCENES[(cat==="r"?R_SCENE[x.no]:Q_SCENE[x.theme])||1];
 let RIT=true;
 let last4B=null;
-addEventListener("resize",()=>{ if(last4B&&last4B.card.isConnected) layout4B(last4B.card,last4B.qa,last4B.qb); });
+/* 12/4：手機上下捲動時網址列伸縮也會觸發 resize，只在「寬度真的改變」時才重排漫畫，避免對話框消失 */
+let lastW4B=innerWidth; addEventListener("resize",()=>{ if(innerWidth===lastW4B) return; lastW4B=innerWidth; if(last4B&&last4B.card.isConnected) layout4B(last4B.card,last4B.qa,last4B.qb); });
 
 function render(x){
   current=x;
@@ -1626,18 +1640,10 @@ $("copy").onclick=async()=>{ if(!current) return; const text=shareText()+"\n\n�
 /* 存成長圖：把三張卡畫成一張圖 */
 let restoreShot=null;
 /* 把網頁字型（Google Fonts 中文字型是切成很多小檔）只挑這張籤用到的字塞進圖裡，不然存圖會變成系統黑體 */
-async function shotFonts(root){
-  const chars=new Set([...(root.innerText||"")].map(c=>c.codePointAt(0)));
-  const hit=ur=>ur.split(",").some(part=>{ const m=part.trim().replace(/^U\+/i,"").split("-"); const a=parseInt(m[0].replace(/\?/g,"0"),16), b=m[1]?parseInt(m[1],16):parseInt(m[0].replace(/\?/g,"F"),16); for(const c of chars) if(c>=a&&c<=b) return true; return false; });
-  let out="";
-  for(const l of document.querySelectorAll('link[rel="stylesheet"][href*="fonts.googleapis"]')){
-    try{ const css=await (await fetch(l.href)).text(); const sh=new CSSStyleSheet(); sh.replaceSync(css);
-      for(const r of sh.cssRules){ if(!(r instanceof CSSFontFaceRule)) continue; const ur=r.style.getPropertyValue("unicode-range"); if(!ur||hit(ur)) out+=r.cssText+"\n"; } }catch(e){}
-  }
-  return out;
-}
+async function shotFonts(){ return ""; } /* 12/4：字型已自己放，modern-screenshot 會自動嵌入 */
 let msLib=null;
-const loadMS=()=>msLib||(msLib=new Promise((ok,no)=>{ if(window.modernScreenshot) return ok(window.modernScreenshot); const sc=document.createElement("script"); sc.src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.7.0/dist/index.js"; sc.onload=()=>ok(window.modernScreenshot); sc.onerror=()=>{msLib=null;no(new Error("load"));}; document.head.appendChild(sc); }));
+const loadMS=()=>msLib||(msLib=new Promise((ok,no)=>{ if(window.modernScreenshot) return ok(window.modernScreenshot); const add=(src,next)=>{ const sc=document.createElement("script"); sc.src=src; sc.onload=()=>ok(window.modernScreenshot); sc.onerror=next; document.head.appendChild(sc); };
+  add("js/modern-screenshot.js",()=>add("https://cdn.jsdelivr.net/npm/modern-screenshot@4.7.0/dist/index.js",()=>{msLib=null;no(new Error("load"));})); }));
 $("saveImg").onclick=async()=>{
   const slip=$("slip"), q=slip.querySelector(".qian"); if(!q&&!slip.querySelector(".bmk")) return;
   if(q&&q.classList.contains("closed")){ toast("先揭開籤詩，再存成圖片"); return; }
@@ -1661,11 +1667,15 @@ $("saveImg").onclick=async()=>{
     g.drawImage(c,P,P); g.fillStyle="rgba(255,227,234,.8)"; try{ await document.fonts.load("700 45px 'LXGW WenKai TC'","天鎮堂 33 週年 ・ 映心桃花籤"); }catch(e){} g.font="700 "+(15*3)+"px 'LXGW WenKai TC',serif"; g.textAlign="center"; g.textBaseline="middle";
     g.fillText("天鎮堂 33 週年 ・ 映心桃花籤", out.width/2, out.height-FT/2-6);
     const blob=await new Promise(r=>out.toBlob(r,"image/png")); const name="映心桃花籤_"+(current?pad(current.no):"")+".png";
-    const file=new File([blob],name,{type:"image/png"});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:"映心桃花籤"}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
-    const url=URL.createObjectURL(blob), box=document.createElement("div"); box.id="imgBox";
-    box.innerHTML='<p>長按圖片即可儲存</p><img alt="映心桃花籤長圖"><div class="r"><a class="btn" download="'+name+'">下載圖片</a><button class="ghost" type="button">關閉</button></div>';
-    box.querySelector("img").src=url; box.querySelector("a").href=url; box.querySelector(".r button").onclick=()=>{ box.remove(); URL.revokeObjectURL(url); };
+    const file=new File([blob],name,{type:"image/png"}), canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+    /* 12/4：圖片做好後先顯示在畫面上（長按可加入照片）；「存到相簿」用系統分享選單（iPhone 選「儲存影像」就會進相簿），不會跑到「檔案」 */
+    const url=out.toDataURL("image/png"), box=document.createElement("div"); box.id="imgBox";
+    box.innerHTML='<p>'+(canShare?'按「存到相簿」，再選「儲存影像」':'長按圖片，選「加入照片」或「下載圖片」')+'</p><img alt="映心桃花籤長條圖"><div class="r"><button class="btn" type="button">'+(canShare?'存到相簿':'下載圖片')+'</button><button class="ghost" type="button">關閉</button></div>';
+    box.querySelector("img").src=url;
+    const [bSave,bClose]=box.querySelectorAll(".r button");
+    bSave.onclick=async()=>{ if(canShare){ try{ await navigator.share({files:[file]}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+      const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); };
+    bClose.onclick=()=>box.remove();
     document.body.appendChild(box);
   }catch(e){ toast("圖片製作失敗，請改用截圖"); }
   finally{ if(restoreShot){ restoreShot(); restoreShot=null; } slip.classList.remove("shooting"); defs.remove(); if(card) bxIdle(card,true); btn.textContent=lbl; delete btn.dataset.busy; }
