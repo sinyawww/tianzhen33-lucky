@@ -194,13 +194,13 @@ h1 small{display:block;font-size:15px;font-weight:400;letter-spacing:.3em;color:
 .m4b .ink{fill:#2B2A33;stroke:none;filter:url(#rough)}
 .m4b .bx .t{position:absolute;font:500 14px/1.55 var(--body);color:#1E1420;text-align:center;text-wrap:balance}
 .m4b .bx.a .t{text-align:left;font-size:13.5px}
-.m4b .rw{position:absolute;left:0;top:0;overflow:hidden}
+.m4b .rw{position:absolute;left:0;top:0;overflow:hidden;contain:paint;clip-path:inset(0)} /* 12/4：旋轉放射線很大張，iPhone 上要用 contain 確實裁掉，不然會撐寬頁面 */
 .m4b .rw img{position:absolute;max-width:none;animation:ccw 48s linear infinite;will-change:transform}
 .m4b .rw i{position:absolute;inset:0}
 @keyframes ccw{to{transform:rotate(-360deg)}}
 @media (prefers-reduced-motion:reduce){.m4b .rw img{animation:none}}
 /* 12/4：對話框破格、旋轉放射線等超出畫面的部分直接裁掉，避免手機把頁面當成更寬而整頁縮小 */
-html,body{overflow-x:clip}.wrap{overflow-x:clip}
+html,body{overflow-x:hidden;overflow-x:clip}.wrap{overflow:hidden}
 </style>
 <style id="v16css">
 /* ===== v16 試做：印刷紙方向（漫畫＋籤詩合成一張兩色墨籤紙、漫畫出場節奏） ===== */
@@ -1291,8 +1291,8 @@ function layout4B(card,qa,qb,tries){
   const head=(img,fx,fy)=>{const r=img.getBoundingClientRect(); return [(r.left-cr.left+r.width*fx)/sx, (r.top-cr.top+r.height*fy)/sy];};
   /* 框線已畫在插畫裡，不再另畫 */
   /* 上下雙格：上格是旁人特寫，旁白框改放到下格左上的空牆 */
-  /* 破格量：最多 16px，但不超出手機螢幕（左右各留 3px） */
-  const BRK=window.SHOT?16:Math.max(0,Math.min(16,(cr.left-3)/sx, (innerWidth-cr.right-3)/sx));
+  /* 12/4 破格量：只稍微超出卡片（最多 8px），且離螢幕邊緣至少留 8px，不會撐寬頁面 */
+  const BRK=window.SHOT?8:Math.max(0,Math.min(8,(cr.left-8)/sx, (document.documentElement.clientWidth-cr.right-8)/sx));
   bubble(card,"a",qa,"cap",{left:-BRK, top:pic.offsetTop+(card.classList.contains("layC")&&window.CAP_LOW!==false?Math.round(pic.offsetHeight*.30):10), tip:null});
   setTimeout(()=>bxIdle(card),0);
   bubble(card,"b",qb,"ell",{cols:7, right:CW+BRK, bottom:picB+76, tip:(()=>{ const ca=card.querySelector(".cast"), g=card.querySelector(".cast .xg"); return [ca.offsetLeft+g.offsetLeft+g.offsetWidth*.5, ca.offsetTop+ca.offsetHeight*.84+24]; })(), hook:"ll", burst:true});
@@ -1747,6 +1747,11 @@ function tick(){
 }
 size(); addEventListener("resize",size);
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(tick);
+/* 12/4 除錯：網址加 ?debug=1 會在左上角顯示頁面寬度，方便回報跑版 */
+if(/[?&]debug=1/.test(location.search)){ const d=document.createElement("div"); d.style.cssText="position:fixed;left:4px;top:4px;z-index:99;background:#000c;color:#0f0;font:11px/1.3 monospace;padding:4px 6px;pointer-events:none;white-space:pre";
+  document.body.appendChild(d); const up=()=>{ const vv=window.visualViewport; let wide="";
+    document.querySelectorAll("#slip *").forEach(e=>{ const r=e.getBoundingClientRect(); if(r.right>document.documentElement.clientWidth+1&&!wide) wide=(e.className&&e.className.baseVal===undefined?e.className:e.tagName)+" "+Math.round(r.right); });
+    d.textContent="inner "+innerWidth+" client "+document.documentElement.clientWidth+" scroll "+document.documentElement.scrollWidth+"\nzoom "+(vv?vv.scale.toFixed(2):"-")+" vvW "+(vv?Math.round(vv.width):"-")+"\n"+wide; requestAnimationFrame(up); }; up(); }
 setCat("r");
 if(store.get("ls-sound")==="1"){ soundOn=true; $("snd").setAttribute("aria-checked","true"); }
 </script>
