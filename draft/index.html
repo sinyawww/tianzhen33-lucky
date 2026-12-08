@@ -6,10 +6,16 @@
 <meta name="theme-color" content="#1C1729">
 <meta name="robots" content="noindex">
 <meta name="description" content="天鎮堂 33 週年・2F 第六關　桃源映心籤">
-<script>window.MODE="draft";window.VER="v120 · 12/08 20:21";</script>
+<script>window.MODE="draft";window.VER="v121 · 12/08 21:02";</script>
 <title>草稿｜桃源映心籤</title>
 <link rel="preload" href="../fonts/wenkai-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/notosans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/wenkai-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/notosans-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/notosans-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>html.fl body{opacity:0}body{transition:opacity .35s ease}</style>
+<script>/* 12/8：字型載完才顯示畫面，避免先看到系統字再跳換；最多等 2.5 秒 */
+(function(){var h=document.documentElement;h.classList.add("fl");var done=function(){h.classList.remove("fl")};if(!document.fonts||!document.fonts.load){return;}var L=["400 16px \"LXGW WenKai TC\"","700 16px \"LXGW WenKai TC\"","400 16px \"Noto Sans TC\"","500 16px \"Noto Sans TC\"","700 16px \"Noto Sans TC\""];Promise.race([Promise.all(L.map(function(f){return document.fonts.load(f,"桃源映心籤")})),new Promise(function(r){setTimeout(r,2500)})]).then(done,done);setTimeout(done,3000);})();</script>
 <style>
 /* 12/4：字型改自己放（只收這個網頁用到的約 1800 個字），不再靠 Google Fonts 分批載入，避免缺字變黑體 */
 @font-face{font-family:"LXGW WenKai TC";src:url("../fonts/wenkai-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -1798,3 +1804,5 @@ function applyCol(){ const de=document.documentElement, custom=COL.bg!=="#1C1729
 setCat("r");
 if(store.get("ls-sound")==="1"){ soundOn=true; $("snd").setAttribute("aria-checked","true"); }
 </script>
+
+<link rel="stylesheet" href="../tweak.css">
