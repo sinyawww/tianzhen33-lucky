@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1C1729">
 <meta name="robots" content="noindex">
 <meta name="description" content="天鎮堂 33 週年・2F 第六關　桃源映心籤">
-<script>window.MODE="play";window.VER="v122 · 12/08 21:19";</script>
+<script>window.MODE="play";window.VER="v123 · 12/08 21:31";</script>
 <title>試玩｜桃源映心籤</title>
 <link rel="preload" href="../fonts/mini-wk700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/mini-wk400.woff2" as="font" type="font/woff2" crossorigin>
@@ -642,7 +642,7 @@ html.acY #snd[aria-checked="true"] .kn,html.acS #snd[aria-checked="true"] .kn{ba
 <image href="../img/fx_tube.webp" x="39.5" y="147" width="89" height="117"/>
 </svg></button>
 <button id="stick" type="button" aria-label="打開這支籤"><span class="bd"></span><span class="tx" id="stxt"></span></button>
-<button id="bloomBtn" type="button" aria-label="輕觸桃花"><svg id="bloomR" viewBox="-50 -50 100 100" aria-hidden="true"><g class="spin"><g class="pt" style="--a:0deg"><image href="../img/fx_petal.webp" x="-36" y="-60" width="72" height="66" transform="rotate(0)"/></g><g class="pt" style="--a:72deg"><image href="../img/fx_petal.webp" x="-36" y="-60" width="72" height="66" transform="rotate(72)"/></g><g class="pt" style="--a:144deg"><image href="../img/fx_petal.webp" x="-36" y="-60" width="72" height="66" transform="rotate(144)"/></g><g class="pt" style="--a:216deg"><image href="../img/fx_petal.webp" x="-36" y="-60" width="72" height="66" transform="rotate(216)"/></g><g class="pt" style="--a:288deg"><image href="../img/fx_petal.webp" x="-36" y="-60" width="72" height="66" transform="rotate(288)"/></g><image href="../img/fx_center.webp" x="-30" y="-30" width="60" height="60"/></g></svg></button><button id="pcard" type="button" aria-label="打開這片花瓣籤"><img class="pgg" src="../img/fx_pcard.webp" alt=""><img class="pgi" src="../img/fx_pcard.webp" alt=""><span class="tx" id="ptxt"></span></button></div>
+<button id="bloomBtn" type="button" aria-label="輕觸桃花"><svg id="bloomR" viewBox="-50 -50 100 100" aria-hidden="true"><g class="spin"><g class="pt" style="--a:0deg"><image href="../img/fx_petal.webp" x="-36" y="-60" width="72" height="66" transform="rotate(0)"/></g><g class="pt" style="--a:72deg"><image href="../img/fx_petal.webp" x="-36" y="-60" width="72" height="66" transform="rotate(72)"/></g><g class="pt" style="--a:144deg"><image href="../img/fx_petal.webp" x="-36" y="-60" width="72" height="66" transform="rotate(144)"/></g><g class="pt" style="--a:216deg"><image href="../img/fx_petal.webp" x="-36" y="-60" width="72" height="66" transform="rotate(216)"/></g><g class="pt" style="--a:288deg"><image href="../img/fx_petal.webp" x="-36" y="-60" width="72" height="66" transform="rotate(288)"/></g><image class="ctr" href="../img/fx_center.webp" x="-30" y="-30" width="60" height="60"/></g></svg></button><button id="pcard" type="button" aria-label="打開這片花瓣籤"><img class="pgg" src="../img/fx_pcard.webp" alt=""><img class="pgi" src="../img/fx_pcard.webp" alt=""><span class="tx" id="ptxt"></span></button></div>
 <p class="rh" id="rhint">輕觸籤筒，搖一搖</p></div></div>
 <main class="wrap">
   <div class="top"><span>天鎮堂 33 週年・2F 第六關</span><button id="snd" type="button" role="switch" aria-checked="false" aria-label="音效"><span class="lb">音效</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h3l4-3.2v11.4l-4-3.2h-3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="w" d="M13.2 7.3a3.6 3.6 0 0 1 0 5.4M15.4 5.2a6.6 6.6 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="x" d="M13.4 8l4 4M17.4 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="trk"><span class="kn"></span></span></button></div>
@@ -1468,7 +1468,7 @@ function openRit(){
   st.className=""; $("stxt").textContent=""; pc.className=""; $("ptxt").textContent="";
   sayN++; clearTimeout(sayT); $("rtxt").textContent=""; $("rtxt").classList.remove("out"); st.getAnimations().forEach(a=>a.cancel()); st.style.zIndex="";
   if(MODE==="tube"){ t.className="rise"; $("rhint").textContent=""; say("輕觸籤筒，搖一搖",700); setTimeout(()=>{ if(t.className==="rise") t.className="idle"; },1150); }
-  else { const sp=bl.querySelector(".spin"); sp.getAnimations().forEach(a=>a.cancel()); sp.querySelectorAll("line,circle").forEach(e=>{e.style.transition="";e.style.opacity="";}); bl.getAnimations().forEach(a=>a.cancel()); pc.getAnimations().forEach(a=>a.cancel());
+  else { const sp=bl.querySelector(".spin"); sp.getAnimations().forEach(a=>a.cancel()); sp.querySelectorAll("line,circle,.ctr").forEach(e=>{e.style.transition="";e.style.opacity="";}); bl.getAnimations().forEach(a=>a.cancel()); pc.getAnimations().forEach(a=>a.cancel());
     $("rhint").textContent=""; say("輕觸桃花",700);
     const gb=document.querySelector(".gate .bloom"), gr=gb.getBoundingClientRect(), gs=gb.querySelector(".bspin");
     const gm=new DOMMatrix(getComputedStyle(gs).transform), g0=((Math.atan2(gm.b,gm.a)*180/Math.PI)+360)%360, g1=Math.ceil((g0+(RISE==="light"?330:150))/(SPINM==="fan"?360:72))*(SPINM==="fan"?360:72);
@@ -1510,6 +1510,8 @@ function spinBloom(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, bl=$("bloomBtn"), pc=$("pcard"), sp=bl.querySelector(".spin");
   const x=pick(); RITX=x; $("rhint").textContent=""; say("花瓣轉呀轉……"); chime();
   const m=new DOMMatrix(getComputedStyle(sp).transform), cur=((Math.atan2(m.b,m.a)*180/Math.PI)+360)%360, end=Math.ceil((cur+900)/72)*72;
+  /* 12/8：花蕊在花開始轉後約 0.3 秒就淡出，不留在畫面中央 */
+  const ctr=sp.querySelector(".ctr"); if(ctr){ ctr.style.transition=`opacity ${reduce?0:.7}s ease ${reduce?0:.3}s`; requestAnimationFrame(()=>ctr.style.opacity="0"); }
   sp.getAnimations().forEach(a=>a.cancel()); bl.className=""; const an=sp.animate([{transform:`rotate(${cur}deg)`},{transform:`rotate(${end}deg)`}],{duration:reduce?1:2400,easing:"cubic-bezier(.45,0,.2,1)",fill:"forwards"});
   setTimeout(()=>{
     const pts=bl.querySelectorAll(".pt"), k=Math.floor(Math.random()*5), pt=pts[k];
