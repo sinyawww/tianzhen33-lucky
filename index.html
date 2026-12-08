@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1C1729">
-<meta name="description" content="天鎮堂 33 週年・2F 第六關　映心桃花籤">
-<title>映心桃花籤｜天鎮堂 33 週年</title>
+<meta name="description" content="天鎮堂 33 週年・2F 第六關　桃源映心籤">
+<title>桃源映心籤｜天鎮堂 33 週年</title>
 <link rel="preload" href="fonts/wenkai-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/notosans-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -473,8 +473,8 @@ body.bA .ghost::before{content:none}
 html.palC{--night:#0A1A5C;--dusk:#2A4BC8;--muted:#C4CCF4;--line:rgba(200,212,255,.3);--bgmid:rgba(42,75,200,.42);--ritbg:rgba(5,12,45,.82)}
 html.palP{--night:#1A2170;--dusk:#7682E6;--muted:#D3D7FA;--line:rgba(214,218,255,.32);--bgmid:rgba(118,130,230,.38);--ritbg:rgba(14,18,70,.82)}
 html.palS{--night:#08245E;--dusk:#2C88DA;--muted:#C2D8F2;--line:rgba(196,224,252,.3);--bgmid:rgba(44,136,218,.38);--ritbg:rgba(4,20,52,.82)}
-html.palC body,html.palP body,html.palS body{background-image:radial-gradient(120% 70% at 50% 108%,var(--dusk) 0%,var(--bgmid) 45%,rgba(0,0,0,0) 75%)}
-html.palC #rit,html.palP #rit,html.palS #rit{background:var(--ritbg)!important}
+html.palX body,html.palC body,html.palP body,html.palS body{background-image:radial-gradient(120% 70% at 50% 108%,var(--dusk) 0%,var(--bgmid) 45%,rgba(0,0,0,0) 75%)}
+html.palX #rit,html.palC #rit,html.palP #rit,html.palS #rit{background:var(--ritbg)!important}
 html.acY{--acc:#FFD54A}html.acS{--acc:#8FD3FF}
 html.acY circle[fill="#FFF6D2"],html.acS circle[fill="#FFF6D2"]{fill:var(--acc)}
 html.acY #snd[aria-checked="true"] .kn,html.acS #snd[aria-checked="true"] .kn{background:var(--acc)}
@@ -639,7 +639,7 @@ html.acY #snd[aria-checked="true"] .kn,html.acS #snd[aria-checked="true"] .kn{ba
   <div class="top"><span>天鎮堂 33 週年・2F 第六關</span><button id="snd" type="button" role="switch" aria-checked="false" aria-label="音效"><span class="lb">音效</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h3l4-3.2v11.4l-4-3.2h-3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="w" d="M13.2 7.3a3.6 3.6 0 0 1 0 5.4M15.4 5.2a6.6 6.6 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="x" d="M13.4 8l4 4M17.4 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><span class="trk"><span class="kn"></span></span></button></div>
 
   <section id="home" style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%">
-    <h1><small>桃源光影</small>映心桃花籤</h1>
+    <h1><small>桃源光影</small>桃源映心籤</h1>
     <p class="lead">選一個方向，走進光門，帶一句話回家。</p>
     <div class="seg" role="group" aria-label="籤的種類">
       <button type="button" id="c-r" aria-pressed="true">加入天帝教的理由</button>
@@ -647,11 +647,11 @@ html.acY #snd[aria-checked="true"] .kn,html.acS #snd[aria-checked="true"] .kn{ba
     </div>
     <button class="gate" id="gate" type="button" aria-label="穿過光門抽一張籤"><span class="door"></span><svg class="bloom" viewBox="-50 -50 100 100" aria-hidden="true"><g class="bspin"><image href="img/fx_bloom.webp" x="-60" y="-60" width="120" height="120"/></g></svg><span class="hint">輕觸光門</span></button>
     <button class="btn mt" id="draw" type="button">穿過光門・抽一張</button>
-    <button class="link" id="aboutBtn" type="button">關於映心桃花籤</button>
+    <button class="link" id="aboutBtn" type="button">關於桃源映心籤</button>
   </section>
 
   <section id="about" hidden>
-    <h2 class="ah">關於映心桃花籤</h2>
+    <h2 class="ah">關於桃源映心籤</h2>
     <p>這是天鎮堂 33 週年堂慶 2F 的第六關。走進光門抽一張籤，帶一句話回家。</p>
     <h3>加入天帝教的理由</h3>
     <p>共 100 則，整理自弘法院教師講義，每則附上出處和一句配對金句，分成 10 個主題：<span id="ab-r"></span>。</p>
@@ -673,7 +673,7 @@ html.acY #snd[aria-checked="true"] .kn,html.acS #snd[aria-checked="true"] .kn{ba
       <button class="ghost" id="copy" type="button">分享這張籤</button>
       <button class="ghost" id="saveImg" type="button">存成長條圖</button>
     </div>
-    <div class="links"><button class="link" id="aboutBtn2" type="button">關於映心桃花籤</button></div>
+    <div class="links"><button class="link" id="aboutBtn2" type="button">關於桃源映心籤</button></div>
   </section>
 </main>
 
@@ -1403,7 +1403,7 @@ function render(x){
     s.innerHTML='<div class="bmk"><i class="hole"></i>'+knotSVG(KNOT)+'<div class="bi"><img src="'+qbmImg(x)+'" alt=""></div>'+bmPetal()+
       '<div class="bh"><span class="n">第'+cnum(x.no)+'籤</span><span class="k">'+esc(x.theme)+'</span></div>'+
       '<div class="bp">'+[...x.text].map((c,i)=>'<span class="pc" style="--i:'+i+'">'+esc(c)+'</span>').join("")+'</div>'+
-      '<div class="bn">映心桃花籤・生活智慧語錄 No. '+pad(x.no)+'</div></div>';
+      '<div class="bn">桃源映心籤・生活智慧語錄 No. '+pad(x.no)+'</div></div>';
     bmTwist(s.querySelector(".bmk")); $("result").classList.remove("wait"); $("result").classList.add("shown"); return; }
   const cm = cat==="r" ? REASON_COMICS[x.no] : (QL==="comic"?QUOTE_COMICS[x.theme]:null);
   const qa = cm ? cm.la.replace(/^「|」$/g,"") : "", qb = cm ? cm.lb.replace(/^「|」$/g,"") : "";
@@ -1412,12 +1412,12 @@ function render(x){
   const manga = !cm ? qill : cm ? '<div class="m4b lay'+sc.lay+' hero'+sc.hero+'"><div class="pic"><img src="'+sc.img+'" alt=""></div><div class="cast"><span class="ci"><img class="xp" src="'+BUST[sc.hero]+'" alt=""><img class="xg" src="'+GUANG+'" alt=""></span></div></div>' : '';
   const kind = cat==="r" ? "加入天帝教的理由" : "生活智慧語錄";
   const poem = cat==="r" ? x.quote : x.text;
-  let q='<div class="qian"><div class="frame"><div class="qhead"><span class="t">映心桃花籤</span><span class="n">第'+cnum(x.no)+'籤</span><span class="k">'+esc(x.theme)+'</span></div>'+
+  let q='<div class="qian"><div class="frame"><div class="qhead"><span class="t">桃源映心籤</span><span class="n">第'+cnum(x.no)+'籤</span><span class="k">'+esc(x.theme)+'</span></div>'+
     '<div class="qbody"><div class="poem" style="--pn:'+[...poem].length+'">'+[...poem].map((c,i)=>c==="\n"?"\n":'<span class="pc" style="--i:'+i+'">'+esc(c)+'</span>').join("")+'</div>';
   if(cat==="r") q+='<div class="jie"><span class="lb">解</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><div class="src">'+kind+'・弘法院教師講義'+esc(x.src)+'</div></div>';
   else q+=(QL==='L3'?'<div class="qimgS"><img src="'+QIMG+'" alt=""></div>':'')+(QL==='L1'?'<p class="qsay"><img src="'+GUANG+'" alt="">這句話，送給今天的你</p>':'')+'<div class="jie" style="text-align:center"><div class="src">'+kind+'・No. '+pad(x.no)+'</div></div>';
   if(RIT){ // v17：籤號在最上面先出現 → 漫畫 → 籤詩封著，點開才揭曉
-    const head='<div class="qhead"><span class="t">映心桃花籤</span><span class="n">第'+cnum(x.no)+'籤</span><span class="k">'+esc(x.theme)+'</span>'+(REPEAT?'<span class="rep">'+(REPEAT===2?'連續兩次都是這張籤，上天的意思很明確':'這張籤又來找你了，請再細細體會')+'</span>':'')+'</div>';
+    const head='<div class="qhead"><span class="t">桃源映心籤</span><span class="n">第'+cnum(x.no)+'籤</span><span class="k">'+esc(x.theme)+'</span>'+(REPEAT?'<span class="rep">'+(REPEAT===2?'連續兩次都是這張籤，上天的意思很明確':'這張籤又來找你了，請再細細體會')+'</span>':'')+'</div>';
     const body=q.replace(/^<div class="qian"><div class="frame"><div class="qhead">.*?<\/div>/,'').replace('<div class="qbody">','');
     s.innerHTML='<div class="qtop">'+head+'</div>'+manga+'<div class="qian closed">'+SEAL+'<div class="frame"><div class="qbody">'+body+'</div></div></div>'+
       '<button class="cover" type="button" id="openq"><span class="wax">籤</span><span class="ct">籤詩封著</span><span class="cs">輕觸揭開</span></button>';
@@ -1628,14 +1628,14 @@ $("ab-r").textContent=[...new Set(REASONS.map(r=>r.theme))].map(t=>"「"+t+"」"
 $("ab-q").textContent=[...new Set(QUOTES.map(r=>r.theme))].map(t=>"「"+t+"」").join("");
 $("c-r").onclick=()=>setCat("r"); $("c-q").onclick=()=>setCat("q");
 const shareText=()=>{ const x=current; if(!x) return "";
-  const t = cat==="r" ? "【映心桃花籤・理由 "+pad(x.no)+"】\n"+x.title+"\n"+x.body+"\n「"+x.quote+"」" : "【映心桃花籤・語錄 "+pad(x.no)+"】\n「"+x.text+"」";
+  const t = cat==="r" ? "【桃源映心籤・理由 "+pad(x.no)+"】\n"+x.title+"\n"+x.body+"\n「"+x.quote+"」" : "【桃源映心籤・語錄 "+pad(x.no)+"】\n「"+x.text+"」";
   const cmv = cat==="r" ? REASON_COMICS[x.no] : QUOTE_COMICS[x.theme];
   return t + (cmv && cmv.vibe ? "\n"+cmv.vibe : ""); };
 const SHARE_URL=()=>/^https?:/.test(location.href)&&!/claude\.ai|claudeusercontent/.test(location.href)?location.href.split("#")[0]:"https://sinyawww.github.io/tianzhen33-quiz/lucky/";
 const copyText=t=>{ try{ navigator.clipboard.writeText(t).then(()=>toast("已複製，可以貼到 LINE 分享"),()=>toast("無法自動複製，請長按文字複製")); }catch(e){ toast("無法自動複製，請長按文字複製"); } };
 /* 分享這張籤：手機分享選單（文字＋連結），不支援時改成複製 */
 $("copy").onclick=async()=>{ if(!current) return; const text=shareText()+"\n\n也來抽一張："+SHARE_URL();
-  if(navigator.share){ try{ await navigator.share({title:"映心桃花籤",text}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+  if(navigator.share){ try{ await navigator.share({title:"桃源映心籤",text}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
   copyText(text); };
 /* 存成長圖：把三張卡畫成一張圖 */
 let restoreShot=null;
@@ -1664,13 +1664,13 @@ $("saveImg").onclick=async()=>{
     let c=await ms.domToCanvas(slip,opt); c=await ms.domToCanvas(slip,opt); /* Safari 第一次常缺圖，畫兩次 */
     const P=8*3, FT=46*3, out=document.createElement("canvas"); out.width=c.width+P*2; out.height=c.height+P+FT;
     const g=out.getContext("2d"), bg=g.createLinearGradient(0,0,0,out.height); const rs=getComputedStyle(document.documentElement); bg.addColorStop(0,rs.getPropertyValue("--night").trim()||"#2A1F33"); bg.addColorStop(1,rs.getPropertyValue("--dusk").trim()||"#3A2440"); g.fillStyle=bg; g.fillRect(0,0,out.width,out.height);
-    g.drawImage(c,P,P); g.fillStyle="rgba(255,227,234,.8)"; try{ await document.fonts.load("700 45px 'LXGW WenKai TC'","天鎮堂 33 週年 ・ 映心桃花籤"); }catch(e){} g.font="700 "+(15*3)+"px 'LXGW WenKai TC',serif"; g.textAlign="center"; g.textBaseline="middle";
-    g.fillText("天鎮堂 33 週年 ・ 映心桃花籤", out.width/2, out.height-FT/2-6);
-    const blob=await new Promise(r=>out.toBlob(r,"image/png")); const name="映心桃花籤_"+(current?pad(current.no):"")+".png";
+    g.drawImage(c,P,P); g.fillStyle="rgba(255,227,234,.8)"; try{ await document.fonts.load("700 45px 'LXGW WenKai TC'","天鎮堂 33 週年 ・ 桃源映心籤"); }catch(e){} g.font="700 "+(15*3)+"px 'LXGW WenKai TC',serif"; g.textAlign="center"; g.textBaseline="middle";
+    g.fillText("天鎮堂 33 週年 ・ 桃源映心籤", out.width/2, out.height-FT/2-6);
+    const blob=await new Promise(r=>out.toBlob(r,"image/png")); const name="桃源映心籤_"+(current?pad(current.no):"")+".png";
     const file=new File([blob],name,{type:"image/png"}), canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
     /* 12/4：圖片做好後先顯示在畫面上（長按可加入照片）；「存到相簿」用系統分享選單（iPhone 選「儲存影像」就會進相簿），不會跑到「檔案」 */
     const url=out.toDataURL("image/png"), box=document.createElement("div"); box.id="imgBox";
-    box.innerHTML='<p>'+(canShare?'按「存到相簿」，再選「儲存影像」':'長按圖片，選「加入照片」或「下載圖片」')+'</p><img alt="映心桃花籤長條圖"><div class="r"><button class="btn" type="button">'+(canShare?'存到相簿':'下載圖片')+'</button><button class="ghost" type="button">關閉</button></div>';
+    box.innerHTML='<p>'+(canShare?'按「存到相簿」，再選「儲存影像」':'長按圖片，選「加入照片」或「下載圖片」')+'</p><img alt="桃源映心籤長條圖"><div class="r"><button class="btn" type="button">'+(canShare?'存到相簿':'下載圖片')+'</button><button class="ghost" type="button">關閉</button></div>';
     box.querySelector("img").src=url;
     const [bSave,bClose]=box.querySelectorAll(".r button");
     bSave.onclick=async()=>{ if(canShare){ try{ await navigator.share({files:[file]}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
@@ -1694,11 +1694,11 @@ function chime(){
 }
 
 /* 粉色調整：把頁面所有粉色（樣式表、SVG 填色、花瓣 sprite）依 HSL 轉換；比較 UI 不動 */
-var PKS="";
+var PKS="", PKX={dh:0,ks:1,dl:0};
 function pkTf(r,g,b){ if(!PKS) return null; r/=255;g/=255;b/=255; const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn; if(!d) return null;
   let s=l>.5?d/(2-mx-mn):d/(mx+mn), h; h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4); h*=60;
   if(!(h>=315||h<=12)||s<.3) return null;
-  const P=PKS==="L"?{dh:-6,ks:1.22,dl:0}:{dh:-9,ks:1.25,dl:.14};
+  const P=PKS==="X"?PKX:PKS==="L"?{dh:-6,ks:1.22,dl:0}:{dh:-9,ks:1.25,dl:.14};
   h=(h+P.dh+360)%360; s=Math.min(.96,s*P.ks); let L=l+(1-l)*P.dl*(l>.4?1:0);
   const q=L<.5?L*(1+s):L+s-L*s, p=2*L-q, f=t=>{t=(t+1)%1; return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p;}, k=h/360;
   return [f(k+1/3),f(k),f(k-1/3)].map(v=>Math.round(v*255)); }
@@ -1752,6 +1752,46 @@ if(/[?&]debug=1/.test(location.search)){ const d=document.createElement("div"); 
   document.body.appendChild(d); const up=()=>{ const vv=window.visualViewport; let wide="";
     document.querySelectorAll("#slip *").forEach(e=>{ const r=e.getBoundingClientRect(); if(r.right>document.documentElement.clientWidth+1&&!wide) wide=(e.className&&e.className.baseVal===undefined?e.className:e.tagName)+" "+Math.round(r.right); });
     d.textContent="inner "+innerWidth+" client "+document.documentElement.clientWidth+" scroll "+document.documentElement.scrollWidth+"\nzoom "+(vv?vv.scale.toFixed(2):"-")+" vvW "+(vv?Math.round(vv.width):"-")+"\n"+wide; requestAnimationFrame(up); }; up(); }
+/* 12/8 調色：網址參數 bg（底色）、dk（地平線光）、pk（粉色）會套用到頁面；加 ?edit=1 顯示調色面板 */
+const BASE_PK="#EE8A9C";
+const hx2hsl=h=>{ const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255, mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;
+  if(!d) return [0,0,l]; const s=l>.5?d/(2-mx-mn):d/(mx+mn); let H=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4); return [H*60,s,l]; };
+const rgbA=(h,a)=>"rgba("+parseInt(h.slice(1,3),16)+","+parseInt(h.slice(3,5),16)+","+parseInt(h.slice(5,7),16)+","+a+")";
+const COL={bg:"#1C1729",dk:"#3B2341",pk:BASE_PK};
+function applyCol(){ const de=document.documentElement, custom=COL.bg!=="#1C1729"||COL.dk!=="#3B2341";
+  ["palC","palP","palS"].forEach(c=>de.classList.remove(c)); de.classList.toggle("palX",custom);
+  if(custom){ de.style.setProperty("--night",COL.bg); de.style.setProperty("--dusk",COL.dk); de.style.setProperty("--bgmid",rgbA(COL.dk,.4)); de.style.setProperty("--ritbg",rgbA(COL.bg,.86)); }
+  else ["--night","--dusk","--bgmid","--ritbg"].forEach(v=>de.style.removeProperty(v));
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=COL.bg;
+  if(COL.pk.toUpperCase()===BASE_PK){ if(PKS==="X") setPink(""); }
+  else { const a=hx2hsl(BASE_PK), b=hx2hsl(COL.pk); PKX={dh:b[0]-a[0], ks:b[1]/(a[1]||1), dl:Math.max(0,(b[2]-a[2])/(1-a[2]))}; setPink("X"); } }
+(()=>{ const q=new URLSearchParams(location.search), ok=v=>/^[0-9a-fA-F]{6}$/.test(v||"");
+  ["bg","dk","pk"].forEach(k=>{ if(ok(q.get(k))) COL[k]="#"+q.get(k).toUpperCase(); });
+  if(q.has("bg")||q.has("dk")||q.has("pk")) setTimeout(applyCol);
+  if(q.get("edit")!=="1") return;
+  const PRE=[["紫暮","#1C1729","#3B2341"],["純黑","#0D0D0D","#2A2A2A"],["炭黑","#141414","#333333"],["鈷藍","#0A1A5C","#2A4BC8"],["晴空藍","#08245E","#2C88DA"]];
+  const p=document.createElement("div"); p.id="colPanel";
+  p.innerHTML=`<style>#colPanel{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;width:236px;background:rgba(18,18,18,.94);color:#eee;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;font:13px/1.4 var(--body);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#colPanel.min>:not(.hd){display:none}#colPanel .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px}#colPanel .hd button{background:none;border:0;color:#bbb;font:inherit;padding:2px 4px}
+#colPanel label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}#colPanel input[type=color]{width:44px;height:30px;border:1px solid #555;border-radius:6px;background:none;padding:0}
+#colPanel code{font:12px monospace;color:#ccc;flex:1;text-align:right}#colPanel .pre{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}#colPanel .pre button{border:1px solid #555;background:#222;color:#eee;border-radius:999px;padding:4px 9px;font:12px var(--body)}
+#colPanel .act{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}#colPanel .act button{border:0;border-radius:8px;padding:8px 4px;font:600 12px var(--body);background:#F3A9BC;color:#222}#colPanel .act button+button{background:#333;color:#eee}</style>
+<div class="hd"><span>調色面板</span><button type="button" data-x="min">收合</button></div>
+<div class="pre">${PRE.map((r,i)=>`<button type="button" data-p="${i}">${r[0]}</button>`).join("")}</div>
+<label>底色<code data-c="bg"></code><input type="color" data-k="bg"></label>
+<label>地平線光<code data-c="dk"></code><input type="color" data-k="dk"></label>
+<label>粉色<code data-c="pk"></code><input type="color" data-k="pk"></label>
+<div class="act"><button type="button" data-x="copy">複製色碼</button><button type="button" data-x="reset">還原</button></div>`;
+  document.body.appendChild(p);
+  const sync=()=>{ ["bg","dk","pk"].forEach(k=>{ p.querySelector(`[data-k=${k}]`).value=COL[k].toLowerCase(); p.querySelector(`[data-c=${k}]`).textContent=COL[k]; });
+    const u=new URL(location.href); ["bg","dk","pk"].forEach(k=>u.searchParams.set(k,COL[k].slice(1))); history.replaceState(null,"",u); };
+  let t=0; p.querySelectorAll("input").forEach(i=>i.oninput=()=>{ COL[i.dataset.k]=i.value.toUpperCase(); sync(); clearTimeout(t); t=setTimeout(applyCol,60); });
+  p.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ const r=PRE[b.dataset.p]; COL.bg=r[1]; COL.dk=r[2]; sync(); applyCol(); });
+  p.querySelector("[data-x=min]").onclick=e=>{ p.classList.toggle("min"); e.target.textContent=p.classList.contains("min")?"展開":"收合"; };
+  p.querySelector("[data-x=reset]").onclick=()=>{ COL.bg="#1C1729"; COL.dk="#3B2341"; COL.pk=BASE_PK; sync(); applyCol(); };
+  p.querySelector("[data-x=copy]").onclick=async()=>{ const txt="底色 "+COL.bg+"\n地平線光 "+COL.dk+"\n粉色 "+COL.pk+"\n"+(()=>{ const u=new URL(location.href); u.searchParams.delete("edit"); u.searchParams.delete("debug"); return u.href; })();
+    try{ await navigator.clipboard.writeText(txt); toast("已複製色碼"); }catch(e){ prompt("複製下面的色碼",txt.replace(/\n/g,"  ")); } };
+  sync(); })();
 setCat("r");
 if(store.get("ls-sound")==="1"){ soundOn=true; $("snd").setAttribute("aria-checked","true"); }
 </script>
