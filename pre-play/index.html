@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#1C1729">
 <meta name="robots" content="noindex">
 <meta name="description" content="天鎮堂 33 週年・2F 第六關　桃源映心籤">
-<script>window.MODE="play";window.VER="v131 · 12/09 01:54";</script>
+<script>window.MODE="play";window.VER="v132 · 12/09 02:29";</script>
 <title>試玩｜桃源映心籤</title>
 <link rel="preload" href="../fonts/mini-wk700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/mini-wk400.woff2" as="font" type="font/woff2" crossorigin>
@@ -1810,8 +1810,8 @@ function applyCol(){ const de=document.documentElement, custom=COL.bg!=="#1C1729
   else { const a=hx2hsl(BASE_PK), b=hx2hsl(COL.pk); PKX={dh:b[0]-a[0], ks:b[1]/(a[1]||1), dl:Math.max(0,(b[2]-a[2])/(1-a[2]))}; setPink("X"); } }
 (()=>{ const q=new URLSearchParams(location.search), ok=v=>/^[0-9a-fA-F]{6}$/.test(v||"");
   /* 12/9：配色只留搭配好的三組（都無亮點色）；每組可再微調，微調值存在這支手機（localStorage） */
-  const PRE=[["紫暮","#1C1729","#3B2341",BASE_PK,""],["純黑","#0D0D0D","#2A2A2A",BASE_PK,""],["新版","#0F1A55","#24359A","#FF9EC4","#C93A78"]];
-  const LS="ls-pal", saved=(()=>{ try{ return JSON.parse(store.get(LS)||"{}"); }catch(e){ return {}; } })();
+  const PRE=[["紫暮","#1C1729","#3B2341",BASE_PK,""],["純黑","#0D0D0D","#2A2A2A",BASE_PK,""],["新版","#0F1A55","#24359A","#FE9CB6","#DF5A85"]];
+  const LS="ls-pal2", /* 12/9 定案 B 暖桃紅：換 key，舊的微調值不帶過來 */ saved=(()=>{ try{ return JSON.parse(store.get(LS)||"{}"); }catch(e){ return {}; } })();
   const cfg=i=>{ const s=saved["p"+i]||{}; return {bg:s.bg||PRE[i][1], dk:s.dk||PRE[i][2], pk:s.pk||PRE[i][3], ui:s.ui!==undefined?s.ui:PRE[i][4]}; };
   let cur=Number.isInteger(saved.cur)&&PRE[saved.cur]?saved.cur:0;
   const fromUrl=q.has("bg")||q.has("dk")||q.has("pk"), editing=q.get("edit")==="1"||window.MODE==="draft";
